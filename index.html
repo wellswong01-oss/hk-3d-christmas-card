@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -943,11 +943,11 @@
 
     <!-- Top Utility Bar -->
     <div class="top-bar">
-      <button id="muteBtn" class="pill-btn" type="button">🔊 音效开</button>
+      <button id="muteBtn" class="pill-btn" type="button">🔊 音效開</button>
       <div style="display:flex; gap:6px;">
-        <button id="testBossBtn" class="pill-btn" type="button">🩴 试打路人</button>
-        <button id="skipBtn" class="pill-btn" type="button" style="display:none !important;">⏩ 直达贺卡</button>
-        <button id="openEditTopBtn" class="pill-btn" type="button">✏️ 自定义</button>
+        <button id="testBossBtn" class="pill-btn" type="button">🩴 試打路人</button>
+        <button id="skipBtn" class="pill-btn" type="button" style="display:none !important;">⏩ 直達賀卡</button>
+        <button id="openEditTopBtn" class="pill-btn" type="button">✏️ 自定義</button>
       </div>
     </div>
 
@@ -1201,7 +1201,7 @@
       <div class="cct-cup"></div>
       <div id="cardShell" class="card-shell">
         <div class="photo-frame">
-          <img id="cardPhoto" alt="圣诞贺卡照片" />
+          <img id="cardPhoto" alt="聖誕賀卡相片" />
           <span class="photo-scarf-tag">🩴 戴圍巾人字拖認證</span>
         </div>
 
@@ -1236,9 +1236,9 @@
     <!-- Edit Modal -->
     <div id="editModal">
       <div class="modal-box">
-        <h2 class="modal-title">✏️ 自定義你的專屬聖誕賀卡</h2>
-        <label class="field-label" for="photoInput">賀卡照片（支持手機相冊選圖）</label>
-        <label class="file-upload-btn" for="photoInput">📷 點擊選擇一張照片</label>
+        <h2 class="modal-title">✏️ 自定義你嘅專屬聖誕賀卡</h2>
+        <label class="field-label" for="photoInput">賀卡相片（支援手機相簿揀圖）</label>
+        <label class="file-upload-btn" for="photoInput">📷 撳一下揀張相片</label>
         <input id="photoInput" type="file" accept="image/*" style="display:none;" />
         <label class="field-label" for="recipientInput">標題 / 稱呼</label>
         <input id="recipientInput" class="field-input" type="text" maxlength="32" />
@@ -1246,7 +1246,7 @@
         <textarea id="messageInput" class="field-textarea" maxlength="220"></textarea>
         <div class="modal-footer">
           <button id="cancelEditBtn" class="btn-cancel" type="button">取消</button>
-          <button id="saveEditBtn" class="btn-save" type="button">保存生效</button>
+          <button id="saveEditBtn" class="btn-save" type="button">儲存生效</button>
         </div>
       </div>
     </div>
@@ -1599,6 +1599,11 @@
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'zh-HK';
+          try {
+            const vs = window.speechSynthesis.getVoices() || [];
+            const cv = vs.find(v => /yue|zh[-_]HK|zh[-_]Hant/i.test(v.lang || '') || /Cantonese|粤|粤語|香港/i.test(v.name || ''));
+            if (cv) { u.voice = cv; u.lang = cv.lang || 'zh-HK'; }
+          } catch (e) {}
           u.rate = 1.38;
           u.pitch = highPitch ? 1.38 : 0.92;
           u.volume = 0.95;
@@ -1786,7 +1791,7 @@
       songPlayBtn.addEventListener('click', () => {
         ensureAudio();
         if (cantoneseSong.paused) {
-          cantoneseSong.muted = false; STATE.muted = false; muteBtn.textContent = '🔊 音效开';
+          cantoneseSong.muted = false; STATE.muted = false; muteBtn.textContent = '🔊 音效開';
           cantoneseSong.play().then(() => { songPlayBtn.textContent = '⏸'; }).catch(() => {});
         } else {
           cantoneseSong.pause(); songPlayBtn.textContent = '▶';
@@ -1795,7 +1800,7 @@
       muteBtn.addEventListener('click', () => {
         STATE.muted = !STATE.muted;
         cantoneseSong.muted = STATE.muted;
-        muteBtn.textContent = STATE.muted ? '🔇 已静音' : '🔊 音效开';
+        muteBtn.textContent = STATE.muted ? '🔇 已靜音' : '🔊 音效開';
       });
 
       // ========================
@@ -4730,7 +4735,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => { STATE.photoDataUrl = reader.result; cardPhoto.src = STATE.photoDataUrl; showToast('照片已更新！點保存即可生效'); };
+        reader.onload = () => { STATE.photoDataUrl = reader.result; cardPhoto.src = STATE.photoDataUrl; showToast('相片已更新！撳儲存就生效'); };
         reader.readAsDataURL(file);
       });
       saveEditBtn.addEventListener('click', () => {
